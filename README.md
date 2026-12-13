@@ -9,6 +9,9 @@ A premium, fully static website for **The Inn of The Five Graces** — a 5-star 
 150 E De Vargas St, Santa Fe, NM 87501, made up of a collection of historic adobe and
 stone buildings.
 
+**Live URL (current deployment):** <https://the-inn-of-the-five-graces.vercel.app>
+(prebuilt site also committed in [`docs/`](docs/) for GitHub Pages — see §6).
+
 ---
 
 ## 1. Verified business identity
@@ -130,7 +133,21 @@ node qa/ssr-smoke.mjs
 The site is a static SPA. Deep links require an SPA fallback (a copy of `index.html`
 served for unknown paths) — the repo handles this for each platform.
 
-### GitHub Pages (preferred)
+Canonical/SEO URLs are generated per host at build time: set `VITE_SITE_URL` to the
+public URL of the target (see `vite.config.ts`); robots.txt and sitemap.xml are
+generated for the same host.
+
+### Vercel (current live deployment)
+
+The live demo is deployed on the **existing** Vercel account (no new accounts, no
+charges — hobby plan capacity). Project `the-inn-of-the-five-graces`
+(`prj_VmW37ZHvcQmCbOUjF7l8Bo5dFa5s`) is connected to this GitHub repository and
+deploys from the working branch. SPA deep links are handled by
+[`vercel.json`](vercel.json). The project's `VITE_SITE_URL` env var is set to
+`https://the-inn-of-the-five-graces.vercel.app` so the deployed site's canonical URLs,
+robots.txt and sitemap.xml match its host.
+
+### GitHub Pages (preferred — ready to enable)
 
 Two supported modes:
 
@@ -143,8 +160,12 @@ every push to `main`.
 2. Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. The site publishes at `https://femzykentltd.github.io/The-Inn-of-The-Five-Graces/`.
 
-**B. Prebuilt `docs/` folder (what the current live demo uses).** The production build
-is committed to [`docs/`](docs/) so the site can be published directly from a branch:
+> Note: enabling GitHub Pages requires repository admin settings, which the delivery
+> automation token cannot change (GitHub API returns 403). Everything else — workflow,
+> `docs/` build, `404.html` fallback — is in place; the steps above are one click.
+
+**B. Prebuilt `docs/` folder.** The production build is committed to [`docs/`](docs/)
+so the site can be published directly from a branch:
 
 1. **Settings → Pages → Source: Deploy from a branch**
 2. Branch: the working branch (or `main` after merge), folder: **`/docs`**.
@@ -152,7 +173,9 @@ is committed to [`docs/`](docs/) so the site can be published directly from a br
 Rebuild `docs/` after content changes:
 
 ```bash
-VITE_BASE=/The-Inn-of-The-Five-Graces/ npm run build:pages
+VITE_BASE=/The-Inn-of-The-Five-Graces/ \
+VITE_SITE_URL=https://femzykentltd.github.io/The-Inn-of-The-Five-Graces \
+npm run build:pages
 rm -rf docs && cp -r dist docs
 ```
 
@@ -188,7 +211,8 @@ Serve `dist/` and configure the SPA fallback (`404.html` copy or equivalent).
 │   ├── index.css          # Tailwind v4 theme (colour, type, effects)
 │   └── main.tsx / App.tsx
 ├── index.html             # metadata, Open Graph, JSON-LD (Hotel schema)
-├── netlify.toml
+├── netlify.toml           # Netlify build + SPA redirect
+├── vercel.json            # Vercel SPA rewrite fallback
 └── .github/workflows/deploy.yml
 ```
 
@@ -213,6 +237,7 @@ To add a page: create it in `src/pages`, register it in `src/App.tsx`, the heade
 | Images (alt text on every image) | ✅ verified |
 | Accessibility (skip link, landmarks, focus styles, reduced motion, contrast) | ✅ verified |
 | Sitemap, robots.txt, favicon, JSON-LD metadata | ✅ included |
+| Live deployment — all 4 pages + 404 + SPA deep links | ✅ verified at the live URL |
 
 ## 9. Known limitations
 
