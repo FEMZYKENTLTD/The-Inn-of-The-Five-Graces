@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output (the published copy lives in docs/ for GitHub Pages)
+dist/
+
+# Editor and OS noise
+.DS_Store
+*.local
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env files
+.env
+.env.*
+
+# Scratch image research downloads
+image-search/

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://femzykentltd.github.io/The-Inn-of-The-Five-Graces/sitemap.xml
