@@ -37,6 +37,7 @@ jobs:
         run: npm run build:pages
         env:
           VITE_BASE: /The-Inn-of-The-Five-Graces/
+          VITE_SITE_URL: https://femzykentltd.github.io/The-Inn-of-The-Five-Graces
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
