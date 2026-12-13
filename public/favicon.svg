@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Inn of The Five Graces">
+  <rect width="64" height="64" rx="14" fill="#8c5133" />
+  <g fill="none" stroke="#faf5ec" stroke-width="3" stroke-linecap="round">
+    <path d="M10 48 V34 a3.2 3.2 0 0 1 6.4 0 V48" />
+    <path d="M20.8 48 V34 a3.2 3.2 0 0 1 6.4 0 V48" />
+    <path d="M31.6 48 V34 a3.2 3.2 0 0 1 6.4 0 V48" />
+    <path d="M42.4 48 V34 a3.2 3.2 0 0 1 6.4 0 V48" />
+    <path d="M53.2 48 V34 a3.2 3.2 0 0 1 6.4 0 V48" />
+    <path d="M8 53 H58" stroke-width="3.4" />
+  </g>
+</svg>

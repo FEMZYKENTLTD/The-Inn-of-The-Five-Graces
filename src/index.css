@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  /* Type */
+  --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Adobe / terracotta — drawn from the property's earthen walls */
+  --color-clay-50: #fdf7f0;
+  --color-clay-100: #f7ead9;
+  --color-clay-200: #f0dccb;
+  --color-clay-300: #e3c1a5;
+  --color-clay-400: #d29a74;
+  --color-clay-500: #c07a52;
+  --color-clay-600: #a8623f;
+  --color-clay-700: #8c5133;
+  --color-clay-800: #6b3f28;
+  --color-clay-900: #4a2c1d;
+
+  /* Turquoise — drawn from the property's doors, windows and tilework */
+  --color-turq-50: #f4fbfa;
+  --color-turq-100: #e8f7f5;
+  --color-turq-200: #d0efec;
+  --color-turq-300: #a5ddd8;
+  --color-turq-400: #6fc4bd;
+  --color-turq-500: #3aa8a1;
+  --color-turq-600: #2a8c87;
+  --color-turq-700: #1f6f6c;
+
+  /* Neutrals & accents */
+  --color-ink: #241812;
+  --color-cream: #faf5ec;
+  --color-sand: #f0e6d4;
+  --color-gold: #c99a54;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-turq-300);
+  color: var(--color-ink);
+}
+
+/* Subtle grain overlay for a tactile, adobe-plaster feel */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.25'/%3E%3C/svg%3E");
+}
+
+/* Thin decorative rules */
+.rule-gradient {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-clay-400) 18%,
+    var(--color-turq-500) 50%,
+    var(--color-clay-400) 82%,
+    transparent
+  );
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-turq-600);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
